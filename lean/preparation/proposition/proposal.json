@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $U(z)\\in\\mathbb Z[[z]]$ and $B(n,k)=[z^k]U(z)^n$. For all $n\\ge1$, $k\\ge0$ and primes $p$: $n\\mid kB(n,k)$ and $B(pn,pk)\\equiv B(n,k)\\pmod{p^{v_p(n)+1}}$. In particular both hold for $\\binom nk$ (take $U=1+z$) and $\\binom{n+k-1}{k}$ (take $U=(1-z)^{-1}$).",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source (lem:array): the two array properties (eq:base) for an integer array B:\n--   n ∣ k B(n,k)  and  B(pn,pk) ≡ B(n,k) (mod p^{v_p(n)+1}) for every prime p,\n-- for all n ≥ 1, k ≥ 0.\ndef BaseProps (B : ℕ → ℕ → ℤ) : Prop :=\n  ∀ n k : ℕ, 1 ≤ n →\n    (n : ℤ) ∣ (k : ℤ) * B n k ∧\n    ∀ p : ℕ, p.Prime → (p : ℤ) ^ (padicValNat p n + 1) ∣ B (p * n) (p * k) - B n k\n\n-- Lemma (lem:array, coefficient arrays): for U ∈ ℤ[[z]] and B(n,k) = [z^k] U(z)^n,\n-- the properties hold; in particular for binom(n,k) and binom(n+k-1,k).\ndef wishpool_target_prop : Prop :=\n  (∀ U : PowerSeries ℤ, BaseProps (fun n k => PowerSeries.coeff k (U ^ n))) ∧\n  BaseProps (fun n k => (Nat.choose n k : ℤ)) ∧\n  BaseProps (fun n k => (Nat.choose (n + k - 1) k : ℤ))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-29b80b3cdbd3560c43086f1e11eebab34b530c0b",
+  "reading": {
+    "en": {
+      "contribution": "Divisibility follows from the rule that the derivative of a power of the series equals the exponent times the next lower power times the derivative of the series, which gives that the second index times the array entry equals the first index times the coefficient of degree one less than the second index in the product of that next lower power with the derivative. The congruence uses that the series raised to a prime is congruent modulo that prime to the same series with its variable raised to that prime, and the lifting fact that if two series are congruent modulo some power of a prime, then the two series raised to that prime are congruent modulo the next higher power of that prime.",
+      "credit": "Ma and Zhang, via a standard Frobenius-lifting argument.",
+      "motivation": "These are the base congruences feeding the array criterion for binomial and negative-binomial arrays.",
+      "statement": "Let $U(z)\\in\\mathbb Z[[z]]$ and $B(n,k)=[z^k]U(z)^n$. For all $n\\ge1$, $k\\ge0$ and primes $p$: $n\\mid kB(n,k)$ and $B(pn,pk)\\equiv B(n,k)\\pmod{p^{v_p(n)+1}}$. In particular both hold for $\\binom nk$ (take $U=1+z$) and $\\binom{n+k-1}{k}$ (take $U=(1-z)^{-1}$).",
+      "title": "Prime-scaling congruences for coefficient arrays of powers of an integral series"
+    },
+    "zh": {
+      "contribution": "整除性来自求导法则:级数某次幂的导数等于幂次乘以低一次的幂再乘以级数的导数;由此,第二个指标乘以数组项等于第一个指标乘以低一次的幂与导数之积中次数比第二个指标小一的系数。同余用到:级数的素数次幂模该素数同余于把变量换成其该素数次幂后的级数;以及提升事实:两个级数模某素数的某次幂同余,蕴含它们的该素数次幂模该素数高一次的幂同余。",
+      "credit": "Ma 与 Zhang,采用标准的 Frobenius 提升论证。",
+      "motivation": "这些是为二项式及负二项式数组提供数组判据所需的基础同余。",
+      "statement": "设 $U(z)\\in\\mathbb Z[[z]]$,$B(n,k)=[z^k]U(z)^n$。则对所有 $n\\ge1$、$k\\ge0$ 与素数 $p$,有 $n\\mid kB(n,k)$ 且 $B(pn,pk)\\equiv B(n,k)\\pmod{p^{v_p(n)+1}}$。特别地,对 $\\binom nk$(取 $U=1+z$)与 $\\binom{n+k-1}{k}$(取 $U=(1-z)^{-1}$)都成立。",
+      "title": "整系数幂级数之幂的系数数组的素数缩放同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054204-7EFE-PrimeScalingCongruencesForCoefficientArraysOfPowersOfAnIntegral",
+  "review_scope": {
+    "boundary_cases": "$k=0$: divisibility trivial; $U$ arbitrary (no constant-term condition).",
+    "correspondence": {
+      "conclusion": "Both properties (eq:base), for general $U$ and for the two binomial specializations.",
+      "correspondence": "BaseProps B states, for all n ≥ 1, all k and all primes p, both n ∣ k·B(n,k) and p^{v_p(n)+1} ∣ B(pn,pk) − B(n,k). This is exactly (eq:base). The general case takes B n k = coeff k (U^n) for an arbitrary U ∈ ℤ[[z]], with no extra constant-term hypothesis, as in the source. The two specializations `Nat.choose n k` and `Nat.choose (n+k-1) k` are exact for n ≥ 1, including at (pn,pk). So the conjunction is precisely Lemma lem:array together with its 'in particular' clause.",
+      "definitions": "$B(n,k)=[z^k]U(z)^n$ for $U\\in\\mathbb Z[[z]]$; $v_p$ the $p$-adic valuation.",
+      "hypotheses": "None besides integrality of $U$.",
+      "reviewer": "site-review-5xmeSnmMKDxKTqRXu1FTkx6WutQ8QLTTnpjrRkqyG4w",
+      "scope": "Original curated target direct-5a77594d74e4d8dda0463493 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $U(z)\\in\\mathbb Z[[z]]$ and $B(n,k)=[z^k]U(z)^n$. For all $n\\ge1$, $k\\ge0$ and primes $p$: $n\\mid kB(n,k)$ and $B(pn,pk)\\equiv B(n,k)\\pmod{p^{v_p(n)+1}}$. In particular both hold for $\\binom nk$ (take $U=1+z$) and $\\binom{n+k-1}{k}$ (take $U=(1-z)^{-1}$)."
+    },
+    "dependencies": "Derivative identity $(U^n)'=nU^{n-1}U'$; Frobenius $U(z)^p\\equiv U(z^p)$ mod $p$; lifting $V\\equiv W$ mod $p^r\\Rightarrow V^p\\equiv W^p$ mod $p^{r+1}$.",
+    "domains": "$U\\in\\mathbb Z[[z]]$; $n\\ge1$, $k\\ge0$ natural; $p$ prime.",
+    "nonvacuity": "Holds for every $U$; specializations $U=1+z$, $U=(1-z)^{-1}$ are given in the source.",
+    "preparer": "site-publication-29b80b3cdbd3560c43086f1e11eebab34b530c0b",
+    "reviewer": "site-review-5xmeSnmMKDxKTqRXu1FTkx6WutQ8QLTTnpjrRkqyG4w",
+    "source_sha256": "e7d0c6bd7d43ccc7b481b3b0d6a4105f9b3e90d49820158f29b3ec32912cef02",
+    "target_digest": "ff33f7ea5b9179df99f5e8a12bfbf1fdb88a37a0ca3cbba8bf331cea78ed5448"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 126–132",
+    "path": "README.md",
+    "prior_credit": "Ma and Zhang, via a standard Frobenius-lifting argument.",
+    "revision": "29b80b3cdbd3560c43086f1e11eebab34b530c0b",
+    "sha256": "e7d0c6bd7d43ccc7b481b3b0d6a4105f9b3e90d49820158f29b3ec32912cef02"
+  },
+  "source_digest": "e7d0c6bd7d43ccc7b481b3b0d6a4105f9b3e90d49820158f29b3ec32912cef02",
+  "sources": {
+    "README.md": {
+      "sha256": "e7d0c6bd7d43ccc7b481b3b0d6a4105f9b3e90d49820158f29b3ec32912cef02"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source (lem:array): the two array properties (eq:base) for an integer array B:\n--   n ∣ k B(n,k)  and  B(pn,pk) ≡ B(n,k) (mod p^{v_p(n)+1}) for every prime p,\n-- for all n ≥ 1, k ≥ 0.\ndef BaseProps (B : ℕ → ℕ → ℤ) : Prop :=\n  ∀ n k : ℕ, 1 ≤ n →\n    (n : ℤ) ∣ (k : ℤ) * B n k ∧\n    ∀ p : ℕ, p.Prime → (p : ℤ) ^ (padicValNat p n + 1) ∣ B (p * n) (p * k) - B n k\n\n-- Lemma (lem:array, coefficient arrays): for U ∈ ℤ[[z]] and B(n,k) = [z^k] U(z)^n,\n-- the properties hold; in particular for binom(n,k) and binom(n+k-1,k).\ndef wishpool_target_prop : Prop :=\n  (∀ U : PowerSeries ℤ, BaseProps (fun n k => PowerSeries.coeff k (U ^ n))) ∧\n  BaseProps (fun n k => (Nat.choose n k : ℤ)) ∧\n  BaseProps (fun n k => (Nat.choose (n + k - 1) k : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "ff33f7ea5b9179df99f5e8a12bfbf1fdb88a37a0ca3cbba8bf331cea78ed5448"
+  },
+  "target_id": "proposition"
+}
