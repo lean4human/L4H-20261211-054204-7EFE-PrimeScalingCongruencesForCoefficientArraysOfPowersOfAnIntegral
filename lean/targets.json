@@ -24,6 +24,30 @@
           "value": "这些是为二项式及负二项式数组提供数组判据所需的基础同余。\n\n整除性来自求导法则:级数某次幂的导数等于幂次乘以低一次的幂再乘以级数的导数;由此,第二个指标乘以数组项等于第一个指标乘以低一次的幂与导数之积中次数比第二个指标小一的系数。同余用到:级数的素数次幂模该素数同余于把变量换成其该素数次幂后的级数;以及提升事实:两个级数模某素数的某次幂同余,蕴含它们的该素数次幂模该素数高一次的幂同余。"
         }
       },
+      "review": {
+        "boundary_cases": "$k=0$: divisibility trivial; $U$ arbitrary (no constant-term condition).",
+        "correspondence": {
+          "conclusion": "Both properties (eq:base), for general $U$ and for the two binomial specializations.",
+          "correspondence": "BaseProps B states, for all n ≥ 1, all k and all primes p, both n ∣ k·B(n,k) and p^{v_p(n)+1} ∣ B(pn,pk) − B(n,k). This is exactly (eq:base). The general case takes B n k = coeff k (U^n) for an arbitrary U ∈ ℤ[[z]], with no extra constant-term hypothesis, as in the source. The two specializations `Nat.choose n k` and `Nat.choose (n+k-1) k` are exact for n ≥ 1, including at (pn,pk). So the conjunction is precisely Lemma lem:array together with its 'in particular' clause.",
+          "definitions": "$B(n,k)=[z^k]U(z)^n$ for $U\\in\\mathbb Z[[z]]$; $v_p$ the $p$-adic valuation.",
+          "hypotheses": "None besides integrality of $U$.",
+          "reviewer": "site-review-5xmeSnmMKDxKTqRXu1FTkx6WutQ8QLTTnpjrRkqyG4w",
+          "scope": "Original curated target direct-5a77594d74e4d8dda0463493 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $U(z)\\in\\mathbb Z[[z]]$ and $B(n,k)=[z^k]U(z)^n$. For all $n\\ge1$, $k\\ge0$ and primes $p$: $n\\mid kB(n,k)$ and $B(pn,pk)\\equiv B(n,k)\\pmod{p^{v_p(n)+1}}$. In particular both hold for $\\binom nk$ (take $U=1+z$) and $\\binom{n+k-1}{k}$ (take $U=(1-z)^{-1}$)."
+        },
+        "dependencies": "Derivative identity $(U^n)'=nU^{n-1}U'$; Frobenius $U(z)^p\\equiv U(z^p)$ mod $p$; lifting $V\\equiv W$ mod $p^r\\Rightarrow V^p\\equiv W^p$ mod $p^{r+1}$.",
+        "domains": "$U\\in\\mathbb Z[[z]]$; $n\\ge1$, $k\\ge0$ natural; $p$ prime.",
+        "evidence": {
+          "audit_sha256": "b3bdc837fd9f60f91dd192d7e016dccae10873b9ee06657d1b4ae3acb8223da9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5fbf4fa29932a44d4da15da523b37248b3b8f48df56d5ad4c88fb8cbc496c11"
+        },
+        "nonvacuity": "Holds for every $U$; specializations $U=1+z$, $U=(1-z)^{-1}$ are given in the source.",
+        "preparer": "site-publication-29b80b3cdbd3560c43086f1e11eebab34b530c0b",
+        "reviewer": "site-review-5xmeSnmMKDxKTqRXu1FTkx6WutQ8QLTTnpjrRkqyG4w",
+        "source_sha256": "e7d0c6bd7d43ccc7b481b3b0d6a4105f9b3e90d49820158f29b3ec32912cef02",
+        "target_digest": "ff33f7ea5b9179df99f5e8a12bfbf1fdb88a37a0ca3cbba8bf331cea78ed5448"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "29b80b3cdbd3560c43086f1e11eebab34b530c0b",
         "sha256": "e7d0c6bd7d43ccc7b481b3b0d6a4105f9b3e90d49820158f29b3ec32912cef02"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff33f7ea5b9179df99f5e8a12bfbf1fdb88a37a0ca3cbba8bf331cea78ed5448"
     }
   }
